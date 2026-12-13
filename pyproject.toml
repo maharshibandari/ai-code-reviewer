@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-code-reviewer"
+version = "1.0.0"
+description = "Review a git diff: parse it, map its blast radius, then flag problems"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Maharshi Bandari"}]
+dependencies = []
+keywords = ["code-review", "static-analysis", "ast", "call-graph", "developer-tools"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+ai-code-reviewer = "ai_code_reviewer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/maharshibandari/ai-code-reviewer"
+
+[tool.setuptools]
+packages = ["ai_code_reviewer", "ai_code_reviewer.reviewers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
