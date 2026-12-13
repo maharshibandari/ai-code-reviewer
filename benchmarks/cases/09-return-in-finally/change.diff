@@ -1,0 +1,16 @@
+diff --git a/app/lock.py b/app/lock.py
+--- a/app/lock.py
++++ b/app/lock.py
+@@ -1,4 +1,12 @@
+ """Run an action while a handle is open."""
++
++
++def with_handle(handle, action):
++    try:
++        return action(handle)
++    finally:
++        handle.close()
++        return None
+ 
+ 
+ def open_handle(path):

@@ -1,0 +1,12 @@
+diff --git a/app/flags.py b/app/flags.py
+--- a/app/flags.py
++++ b/app/flags.py
+@@ -2,4 +2,8 @@
+ 
+ 
+ def is_enabled(flags, name):
++    if flags.get(name) is 1:
++        return True
++    if name == None:
++        return False
+     return bool(flags.get(name, 0))

@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "reviewer": "offline-rules",
+    "diff": "examples/order-service/change.diff",
+    "files_changed": 1,
+    "additions": 15,
+    "deletions": 1,
+    "files": [
+      {
+        "path": "order_service/payments.py",
+        "status": "modified",
+        "additions": 15,
+        "deletions": 1
+      }
+    ]
+  },
+  "summary": {
+    "total": 4,
+    "by_severity": {
+      "high": 3,
+      "low": 1
+    },
+    "by_category": {
+      "bug": 2,
+      "maintainability": 1,
+      "security": 1
+    },
+    "by_file": {
+      "order_service/payments.py": 4
+    }
+  },
+  "findings": [
+    {
+      "file": "order_service/payments.py",
+      "line": 3,
+      "severity": "high",
+      "category": "security",
+      "rule": "SEC003",
+      "message": "`STRIPE_KEY` is assigned a string literal in source. Secrets in the repository end up in history, forks and clones.",
+      "suggestion": "Read it from the environment or a secret store, and rotate the value if this was ever pushed.",
+      "in_diff": true
+    },
+    {
+      "file": "order_service/payments.py",
+      "line": 10,
+      "severity": "high",
+      "category": "bug",
+      "rule": "BUG003",
+      "message": "Default argument `[]` in `charge_with_retry` is created once and shared by every call, so mutations leak between calls.",
+      "suggestion": "Default to None and build the container inside the function.",
+      "in_diff": true
+    },
+    {
+      "file": "order_service/payments.py",
+      "line": 16,
+      "severity": "high",
+      "category": "bug",
+      "rule": "BUG001",
+      "message": "Bare `except:` catches everything, including KeyboardInterrupt and SystemExit, and hides the real error type.",
+      "suggestion": "Catch the specific exception you expect, e.g. `except ValueError:`.",
+      "in_diff": true
+    },
+    {
+      "file": "order_service/payments.py",
+      "line": 18,
+      "severity": "low",
+      "category": "maintainability",
+      "rule": "MAINT001",
+      "message": "`print` in library code cannot be filtered or redirected by the caller.",
+      "suggestion": "Use the `logging` module at the right level.",
+      "in_diff": true
+    }
+  ],
+  "blast_radius": {}
+}

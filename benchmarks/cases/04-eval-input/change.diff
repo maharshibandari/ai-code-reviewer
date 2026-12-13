@@ -1,0 +1,12 @@
+diff --git a/app/rules.py b/app/rules.py
+--- a/app/rules.py
++++ b/app/rules.py
+@@ -1,4 +1,8 @@
+ """Tiny rule engine."""
++
++
++def evaluate_expression(expression, value):
++    return eval(expression, {}, {"value": value})
+ 
+ 
+ def evaluate_rule(rule, value):

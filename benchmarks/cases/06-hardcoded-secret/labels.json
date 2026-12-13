@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "file": "app/client.py",
+      "line": 4,
+      "rule": "SEC003",
+      "note": "live-looking token committed to source"
+    }
+  ]
+}

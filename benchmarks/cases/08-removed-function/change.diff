@@ -1,0 +1,12 @@
+diff --git a/app/util.py b/app/util.py
+--- a/app/util.py
++++ b/app/util.py
+@@ -1,8 +1,4 @@
+ """String helpers."""
+-
+-
+-def normalise(value):
+-    return value.strip().lower()
+ 
+ 
+ def slugify(value):

@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "file": "app/dump.py",
+      "line": 5,
+      "rule": "BUG008",
+      "note": "file handle leaks if write raises"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+diff --git a/loader/cli.py b/loader/cli.py
+--- a/loader/cli.py
++++ b/loader/cli.py
+@@ -1,14 +1,14 @@
+ """Command line: print how many rows a file has."""
+ import argparse
+ 
+-from .reader import load_rows, numeric_columns
++from .reader import load_records, numeric_columns
+ 
+ 
+ def main(argv=None):
+     parser = argparse.ArgumentParser()
+     parser.add_argument("path")
+     args = parser.parse_args(argv)
+-    rows = load_rows(args.path)
++    rows = load_records(args.path)
+     print(len(rows), "rows")
+     return numeric_columns(rows)
+ 
+diff --git a/loader/reader.py b/loader/reader.py
+--- a/loader/reader.py
++++ b/loader/reader.py
+@@ -2,17 +2,17 @@
+ import csv
+ 
+ 
+-def load_rows(path):
++def load_records(path):
+     with open(path, newline="", encoding="utf-8") as fh:
+         return [row for row in csv.DictReader(fh)]
+ 
+ 
+-def numeric_columns(rows, digits=2):
++def numeric_columns(records, digits):
+     """Return {column: [values]} for every column that parses as a number."""
+     out = {}
+-    for key in (rows[0].keys() if rows else []):
++    for key in (records[0].keys() if records else []):
+         try:
+-            out[key] = [round(float(row[key]), digits) for row in rows]
++            out[key] = [round(float(row[key]), digits) for row in records]
+         except (TypeError, ValueError):
+             continue
+     return out

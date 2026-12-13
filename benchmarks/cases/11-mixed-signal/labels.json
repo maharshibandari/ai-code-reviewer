@@ -1,0 +1,16 @@
+{
+  "issues": [
+    {
+      "file": "app/orders.py",
+      "line": 8,
+      "rule": "BUG004",
+      "note": "== None instead of is None"
+    },
+    {
+      "file": "app/orders.py",
+      "line": 12,
+      "rule": "MAINT001",
+      "note": "print in library code"
+    }
+  ]
+}

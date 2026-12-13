@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "file": "app/validate.py",
+      "line": 6,
+      "rule": "BUG005",
+      "note": "returns None on one path, a value on another"
+    }
+  ]
+}

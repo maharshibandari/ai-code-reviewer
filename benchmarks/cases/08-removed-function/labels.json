@@ -1,0 +1,16 @@
+{
+  "issues": [
+    {
+      "file": "app/service.py",
+      "line": 6,
+      "rule": "API003",
+      "note": "normalise was deleted, caller in service.py remains"
+    },
+    {
+      "file": "app/util.py",
+      "line": 5,
+      "rule": "API003",
+      "note": "second caller of the deleted function, same file"
+    }
+  ]
+}

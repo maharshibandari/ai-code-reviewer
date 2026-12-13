@@ -1,0 +1,15 @@
+diff --git a/app/parse.py b/app/parse.py
+--- a/app/parse.py
++++ b/app/parse.py
+@@ -2,7 +2,10 @@
+ 
+ 
+ def parse_amount(text):
+-    return float(text)
++    try:
++        return float(text)
++    except ValueError:
++        pass
+ 
+ 
+ def parse_row(row):

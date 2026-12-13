@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "file": "app/backup.py",
+      "line": 7,
+      "rule": "SEC002",
+      "note": "interpolated path reaches the shell"
+    }
+  ]
+}

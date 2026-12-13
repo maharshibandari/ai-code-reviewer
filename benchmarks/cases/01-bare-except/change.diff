@@ -1,0 +1,16 @@
+diff --git a/app/config.py b/app/config.py
+--- a/app/config.py
++++ b/app/config.py
+@@ -7,5 +7,12 @@
+         return json.load(fh)
+ 
+ 
++def load_config_or_default(path):
++    try:
++        return load_config(path)
++    except:
++        return {}
++
++
+ def get_setting(config, key, default=None):
+     return config.get(key, default)

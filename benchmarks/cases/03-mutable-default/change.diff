@@ -1,0 +1,13 @@
+diff --git a/app/batch.py b/app/batch.py
+--- a/app/batch.py
++++ b/app/batch.py
+@@ -1,4 +1,9 @@
+ """Batch small writes together."""
++
++
++def enqueue(item, queue=[], retries=3):
++    queue.append(item)
++    return queue
+ 
+ 
+ def flush(items, sink):

@@ -1,0 +1,10 @@
+diff --git a/app/format.py b/app/format.py
+--- a/app/format.py
++++ b/app/format.py
+@@ -1,5 +1,5 @@
+ """Formatting helpers."""
+ 
+ 
+-def format_amount(value, digits=2):
++def format_amount(value, digits):
+     return f"{value:.{digits}f}"

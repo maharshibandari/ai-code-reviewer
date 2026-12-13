@@ -1,0 +1,12 @@
+diff --git a/app/validate.py b/app/validate.py
+--- a/app/validate.py
++++ b/app/validate.py
+@@ -2,6 +2,8 @@
+ 
+ 
+ def validate(record):
++    if not record:
++        return
+     if "id" not in record:
+         raise ValueError("missing id")
+     return record["id"]

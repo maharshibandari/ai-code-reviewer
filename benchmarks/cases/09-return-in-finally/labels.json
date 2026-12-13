@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "file": "app/lock.py",
+      "line": 9,
+      "rule": "BUG006",
+      "note": "return inside finally discards the action's result"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+diff --git a/app/client.py b/app/client.py
+--- a/app/client.py
++++ b/app/client.py
+@@ -1,5 +1,8 @@
+ """HTTP client for the billing API."""
+ 
+ 
++API_TOKEN = "sk_live_EXAMPLE_NOT_A_REAL_KEY"
++
++
+ def build_headers():
+-    return {"Accept": "application/json"}
++    return {"Accept": "application/json", "Authorization": "Bearer " + API_TOKEN}

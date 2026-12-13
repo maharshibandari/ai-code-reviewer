@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "file": "app/config.py",
+      "line": 13,
+      "rule": "BUG001",
+      "note": "bare except around a file read"
+    }
+  ]
+}

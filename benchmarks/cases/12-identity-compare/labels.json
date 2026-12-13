@@ -1,0 +1,16 @@
+{
+  "issues": [
+    {
+      "file": "app/flags.py",
+      "line": 5,
+      "rule": "BUG007",
+      "note": "identity comparison against a literal"
+    },
+    {
+      "file": "app/flags.py",
+      "line": 7,
+      "rule": "BUG004",
+      "note": "== None instead of is None"
+    }
+  ]
+}

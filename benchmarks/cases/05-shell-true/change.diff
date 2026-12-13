@@ -1,0 +1,14 @@
+diff --git a/app/backup.py b/app/backup.py
+--- a/app/backup.py
++++ b/app/backup.py
+@@ -1,4 +1,10 @@
+ """Copy a directory to a backup target."""
++import subprocess
++
++
++def run_backup(source, target):
++    command = "rsync -a " + source + " " + target
++    return subprocess.run(command, shell=True)
+ 
+ 
+ def backup_path(root):

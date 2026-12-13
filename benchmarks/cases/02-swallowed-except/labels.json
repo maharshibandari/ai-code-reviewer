@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "file": "app/parse.py",
+      "line": 7,
+      "rule": "BUG002",
+      "note": "handler does nothing, caller gets None"
+    }
+  ]
+}

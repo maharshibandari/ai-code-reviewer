@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "file": "app/rules.py",
+      "line": 5,
+      "rule": "SEC001",
+      "note": "expression comes from a config file"
+    }
+  ]
+}

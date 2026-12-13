@@ -1,0 +1,15 @@
+diff --git a/app/dump.py b/app/dump.py
+--- a/app/dump.py
++++ b/app/dump.py
+@@ -1,4 +1,11 @@
+ """Write a JSON dump."""
++
++
++def dump_text(path, text):
++    handle = open(path, "w", encoding="utf-8")
++    handle.write(text)
++    handle.close()
++    return len(text)
+ 
+ 
+ def dump_path(root):

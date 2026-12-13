@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "file": "app/main.py",
+      "line": 6,
+      "rule": "API002",
+      "note": "caller still passes one argument, the default was removed"
+    }
+  ]
+}

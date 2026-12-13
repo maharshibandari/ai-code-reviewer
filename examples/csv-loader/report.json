@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "reviewer": "offline-rules",
+    "diff": "examples/csv-loader/change.diff",
+    "files_changed": 2,
+    "additions": 6,
+    "deletions": 6,
+    "files": [
+      {
+        "path": "loader/cli.py",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2
+      },
+      {
+        "path": "loader/reader.py",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 4
+      }
+    ]
+  },
+  "summary": {
+    "total": 5,
+    "by_severity": {
+      "critical": 2,
+      "high": 1,
+      "low": 2
+    },
+    "by_category": {
+      "api": 3,
+      "testing": 2
+    },
+    "by_file": {
+      "loader/cli.py": 1,
+      "loader/reader.py": 2,
+      "loader/report.py": 1,
+      "loader/tests/test_reader.py": 1
+    }
+  },
+  "findings": [
+    {
+      "file": "loader/report.py",
+      "line": 7,
+      "severity": "critical",
+      "category": "api",
+      "rule": "API003",
+      "message": "`load_rows` was removed from loader/reader.py, but this code still calls it.",
+      "suggestion": "Update this call site or restore the function.",
+      "in_diff": false
+    },
+    {
+      "file": "loader/tests/test_reader.py",
+      "line": 7,
+      "severity": "critical",
+      "category": "api",
+      "rule": "API003",
+      "message": "`load_rows` was removed from loader/reader.py, but this code still calls it.",
+      "suggestion": "Update this call site or restore the function.",
+      "in_diff": false
+    },
+    {
+      "file": "loader/cli.py",
+      "line": 13,
+      "severity": "high",
+      "category": "api",
+      "rule": "API002",
+      "message": "`numeric_columns` now takes 2 required argument(s) (records, digits), but this call passes 1.",
+      "suggestion": "Update this call site, or give the new parameter a default.",
+      "in_diff": false
+    },
+    {
+      "file": "loader/reader.py",
+      "line": 5,
+      "severity": "low",
+      "category": "testing",
+      "rule": "TEST001",
+      "message": "`load_records` is new or changed and no test in this tree calls it.",
+      "suggestion": "Add a test that fails without this change.",
+      "in_diff": true
+    },
+    {
+      "file": "loader/reader.py",
+      "line": 10,
+      "severity": "low",
+      "category": "testing",
+      "rule": "TEST001",
+      "message": "`numeric_columns` is new or changed and no test in this tree calls it.",
+      "suggestion": "Add a test that fails without this change.",
+      "in_diff": true
+    }
+  ],
+  "blast_radius": {
+    "load_records": [
+      "loader/cli.py:11 (main)"
+    ],
+    "numeric_columns": [
+      "loader/cli.py:13 (main)"
+    ]
+  }
+}

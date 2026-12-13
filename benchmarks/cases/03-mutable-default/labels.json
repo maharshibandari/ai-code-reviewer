@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "file": "app/batch.py",
+      "line": 4,
+      "rule": "BUG003",
+      "note": "list default shared between calls"
+    }
+  ]
+}
